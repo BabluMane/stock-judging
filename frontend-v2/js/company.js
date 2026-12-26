@@ -29,6 +29,7 @@ async function initCompanyPage() {
     if (audit.ok) {
       document.title = `${run.name} — Stock-Judging`;
       host.innerHTML = renderPromiseOnly(run, audit);
+      animateScoreRings(host);
       wirePromiseTracker(host);
       return;
     }
