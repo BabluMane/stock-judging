@@ -59,6 +59,15 @@
     </div>
     <div id="investor-host"></div>
   </section>
+
+  <section id="promise-runs" class="investor-section">
+    <div class="sec-head">
+      <span class="sec-idx">03</span>
+      <h2 class="sec-title">Promise Runs</h2>
+      <p class="sec-sub" id="promise-runs-count"></p>
+    </div>
+    <div id="promise-runs-host"></div>
+  </section>
 </main>
 
 <footer>Stock-Judging platform &middot; research only, not investment advice &middot; <a href="run.html">queue a review</a></footer>
@@ -68,11 +77,13 @@
 <script src="js/nav.js"></script>
 <script src="js/leaderboard.js"></script>
 <script src="js/investor.js"></script>
+<script src="js/promises.js"></script>
 <script>
   renderChrome("leaderboard");
   (function(){ var d = document.getElementById('masthead-date'); if (d) d.textContent = new Date().toISOString().slice(0,10); })();
   initLeaderboardPage();
   initInvestorSection();
+  initPromiseRuns();
 </script>
 </body>
 </html>

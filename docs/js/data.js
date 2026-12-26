@@ -451,3 +451,37 @@ function isBuyableToday(entry) {
   }
   return false;
 }
+
+/** Every promises run: data/audits-index.json, written by tools/build_audits.py. */
+let AUDIT_INDEX = null;
+async function loadAuditIndex() {
+  if (!AUDIT_INDEX) {
+    const { ok, data } = await fetchJSON("data/audits-index.json");
+    AUDIT_INDEX = ok && data && Array.isArray(data.runs) ? data.runs : [];
+  }
+  return AUDIT_INDEX;
+}
+
+function findAudit(runs, symbol) {
+  const slug = reviewSlug(symbol);
+  return runs.find((r) => reviewSlug(r.symbol) === slug) || null;
+}
+
+/** Score, C5 and counts for one promises run. The run's own score_10 wins. */
+function auditScore(audit) {
+  const qs = Array.isArray(audit.quarters) ? audit.quarters : [];
+  const has = (x) => x !== null && x !== undefined && x !== "" && Number.isFinite(Number(x));
+  let scored = 0, totalPromises = 0, num = 0, den = 0;
+  qs.forEach((q, i) => {
+    totalPromises += (q.promises || []).length;
+    if (!has(q.grade)) return;
+    const w = Math.max(1, 8 - i);
+    num += Number(q.grade) * w;
+    den += w;
+    scored += 1;
+  });
+  const score = has(audit.score_10) ? Number(audit.score_10) : den > 0 ? (num / (2 * den)) * 10 : null;
+  const executable = scored >= 3;
+  const c5 = !executable || score === null ? null : score >= 7 ? 2 : score >= 5 ? 1 : 0;
+  return { score, c5, scored, totalPromises, executable };
+}

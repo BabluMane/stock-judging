@@ -23,6 +23,15 @@ async function initCompanyPage() {
   // log as a 404 network error — we already know it isn't there.
   const lb = await loadLeaderboard();
   if (lb.ok && !lb.companies.some((c) => (c.symbol || "").toUpperCase() === symbol.toUpperCase())) {
+    // Not reviewed, but a promises run may exist: show that on its own.
+    const run = findAudit(await loadAuditIndex(), symbol);
+    const audit = run ? await loadAudit(symbol) : { ok: false };
+    if (audit.ok) {
+      document.title = `${run.name} — Stock-Judging`;
+      host.innerHTML = renderPromiseOnly(run, audit);
+      wirePromiseTracker(host);
+      return;
+    }
     host.innerHTML = emptyState(
       `No review found for ${escapeHTML(symbol)}`,
       "This symbol isn't on the leaderboard yet."
@@ -559,12 +568,13 @@ function emptyState(title, body) {
   return `<div class="empty-state"><div class="icon">&#128203;</div><h3>${escapeHTML(title)}</h3><p>${escapeHTML(body)}</p></div>`;
 }
 /* ---------- Promise tracker (Claude PROMISES audits) ----------
-   Data: data/audits/<slug>.json — verbatim copies of
-   ~/workspace/stock-judging/promise-tracking/audits/*.json
-   (see tools/build_audits.py). The credibility score is computed
-   client-side here, mirroring promise-tracking/scorer.py:
-   recency weights 8..1 by position, null grades excluded with positions
-   kept (G8), <3 scored calls => not executable (G7). */
+   Data: data/audits/<file>.json — verbatim copies of
+   ~/workspace/stock-judging/promise-tracking/audits/*.json, listed in
+   data/audits-index.json (see tools/build_audits.py).
+   The score shown is the run's own score_10. Only a run that carries none is
+   scored here, over every graded call: weights 8..1 by position, 1 for
+   older calls, null grades excluded with positions kept (G8).
+   <3 graded calls => C5 is n/a (G7). */
 
 const PROMISE_CLASSES = {
   1: "Revenue",
@@ -580,9 +590,10 @@ const PROMISE_CLASSES = {
 };
 
 async function loadAudit(symbol) {
-  const { ok, data } = await fetchJSON(
-    `data/audits/${encodeURIComponent(reviewSlug(symbol))}.json`
-  );
+  // The index knows the file even when its name isn't the ticker's slug.
+  const run = findAudit(await loadAuditIndex(), symbol);
+  const file = run ? run.file : `${reviewSlug(symbol)}.json`;
+  const { ok, data } = await fetchJSON(`data/audits/${encodeURIComponent(file)}`);
   if (!ok || !data) return { ok: false, audit: null };
   return { ok: true, audit: data };
 }
@@ -623,6 +634,16 @@ function quarterStatusText(q) {
   return st || "—";
 }
 
+/** Page for a company with a promises run but no review on the leaderboard. */
+function renderPromiseOnly(run, audit) {
+  return `
+    <h1>${escapeHTML(run.name)} <span class="panel-note">${escapeHTML(run.symbol)}</span></h1>
+    <p class="page-sub">This company isn't on the leaderboard, so only its promises are shown here.</p>
+    <h2>Promise tracker</h2>
+    <p class="panel-note pt-sub">Management's word vs. delivery — graded 2 (met) / 1 (partly) / 0 (missed), recency-weighted.</p>
+    ${renderPromiseTracker(audit, null)}`;
+}
+
 /** Entry point: renders the full promise-tracker section. Falls back to the
  *  legacy review.promises list when no audit file exists for the company. */
 function renderPromiseTracker(auditResult, review) {
@@ -636,29 +657,15 @@ function renderPromiseTracker(auditResult, review) {
     );
   }
   const audit = auditResult.audit;
-  const qs = Array.isArray(audit.quarters) ? audit.quarters.slice(0, 8) : [];
-  let scored = 0,
-    totalPromises = 0,
-    num = 0,
-    den = 0;
-  qs.forEach((q, i) => {
-    totalPromises += (q.promises || []).length;
-    const g = numGrade(q.grade);
-    if (g === null) return;
-    const w = 8 - i;
-    num += g * w;
-    den += w;
-    scored += 1;
-  });
-  const executable = scored >= 3;
-  const score = den > 0 ? (num / (2 * den)) * 10 : null;
-  const c5 = !executable || score === null ? null : score >= 7 ? 2 : score >= 5 ? 1 : 0;
+  const qs = Array.isArray(audit.quarters) ? audit.quarters : [];
+  const recent = qs.slice(0, 8);
+  const { score, c5, scored, totalPromises, executable } = auditScore(audit);
 
   if (totalPromises === 0 && scored === 0) {
-    const allNoCall = qs.length > 0 && qs.every((q) => q.status === "no_call");
+    const allNoCall = recent.length > 0 && recent.every((q) => q.status === "no_call");
     return `
       <div class="panel pt-panel">
-        ${renderQuarterStrip(qs)}
+        ${renderQuarterStrip(recent)}
         ${emptyState(
           allNoCall ? "No guidance found" : "Nothing gradable yet",
           allNoCall
@@ -671,7 +678,7 @@ function renderPromiseTracker(auditResult, review) {
   return `
     <div class="panel pt-panel" id="promise-tracker">
       ${renderPromiseHeader(audit, { score, c5, scored, totalPromises, executable })}
-      ${renderQuarterStrip(qs)}
+      ${renderQuarterStrip(recent)}
       ${renderClassFilters(qs)}
       ${renderPromiseTimeline(qs)}
     </div>`;
@@ -679,11 +686,11 @@ function renderPromiseTracker(auditResult, review) {
 
 function renderPromiseHeader(audit, cred) {
   const gauge =
-    cred.score !== null && cred.executable
+    cred.score !== null
       ? scoreRingHTML(cred.score / 10, "Credibility", 84)
       : `<div class="pt-nogauge" role="img" aria-label="Credibility n/a"><span>n/a</span></div>`;
   const scoreLine =
-    cred.score !== null && cred.executable
+    cred.score !== null
       ? `<span class="pt-score num">${fmtNum(cred.score, 1)}</span><span class="pt-scale">/ 10</span>`
       : `<span class="pt-score num muted">n/a</span>`;
   const note = audit.summary_note || audit.method_note || audit.note || "";
@@ -693,11 +700,11 @@ function renderPromiseHeader(audit, cred) {
       <div class="pt-headtext">
         <div class="pt-scoreline">${scoreLine} ${c5BadgeHTML(cred.c5)}</div>
         <div class="pt-meta">
-          <span><strong class="num">${cred.scored}</strong> calls scored</span>
+          <span><strong class="num">${cred.scored}</strong> calls graded</span>
           <span><strong class="num">${cred.totalPromises}</strong> promises</span>
           ${audit.review_date ? `<span>as of ${escapeHTML(audit.review_date)}</span>` : ""}
         </div>
-        ${cred.executable ? "" : `<div class="pt-warnline">Too few scored calls for a credibility score — showing the raw record.</div>`}
+        ${cred.executable ? "" : `<div class="pt-warnline">Only ${cred.scored} graded call${cred.scored === 1 ? "" : "s"}, so read this score as a rough one.</div>`}
         ${note ? `<div class="pt-note">${escapeHTML(note)}</div>` : ""}
       </div>
     </div>`;

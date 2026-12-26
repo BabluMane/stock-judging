@@ -1,0 +1,436 @@
+{
+ "runs": [
+  {
+   "symbol": "ABBOTINDIA",
+   "name": "Abbott India Ltd",
+   "file": "abbotindia_fallback.json",
+   "score": 10.0,
+   "graded": 3,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ADANIENT",
+   "name": "Adani Enterprises",
+   "file": "adanient.json",
+   "score": 3.5,
+   "graded": 13,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "name": "Adani Green Energy",
+   "file": "adanigreen.json",
+   "score": 4.1,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "name": "Adani Power",
+   "file": "adanipower.json",
+   "score": 8.2,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "AEGISLOG",
+   "name": "Aegis Logistics Ltd",
+   "file": "aegislog.json",
+   "score": 5.4,
+   "graded": 10,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ARE&M",
+   "name": "Amara Raja Energy & Mobility Ltd",
+   "file": "arem.json",
+   "score": 3.4,
+   "graded": 13,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "APOLLOPIPE",
+   "name": "Apollo Pipes Limited",
+   "file": "apollopipe.json",
+   "score": 4.1,
+   "graded": 7,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "ASIANENE",
+   "name": "Asian Energy Services",
+   "file": "asianene.json",
+   "score": 4.5,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ASMTEC",
+   "name": "ASM Technologies Ltd",
+   "file": "asmtec.json",
+   "score": 2.7,
+   "graded": 2,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "AUBANK",
+   "name": "AU Small Finance Bank",
+   "file": "aubank.json",
+   "score": 8.6,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "AUROPHARMA",
+   "name": "Aurobindo Pharma",
+   "file": "auropharma.json",
+   "score": 7.3,
+   "graded": 13,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "AZAD",
+   "name": "Azad Engineering Ltd",
+   "file": "azad.json",
+   "score": 6.4,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "BETA",
+   "name": "Beta Drugs Limited",
+   "file": "beta.json",
+   "score": 2.2,
+   "graded": 5,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "BLACKBUCK",
+   "name": "BlackBuck Limited",
+   "file": "blackbuck.json",
+   "score": 6.8,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "BLS",
+   "name": "BLS International Services Ltd",
+   "file": "bls.json",
+   "score": 8.2,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "CAPACITE",
+   "name": "Capacit'e Infraprojects Ltd",
+   "file": "capacite.json",
+   "score": 4.9,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "COSMOFIRST",
+   "name": "Cosmo First Ltd",
+   "file": "cosmofirst.json",
+   "score": 6.7,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "DCAL",
+   "name": "Dishman Carbogen Amcis",
+   "file": "dcal.json",
+   "score": 6.9,
+   "graded": 9,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "name": "HDFC Life Insurance",
+   "file": "hdfclife.json",
+   "score": 6.8,
+   "graded": 9,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "HFCL",
+   "name": "HFCL Limited",
+   "file": "hfcl.json",
+   "score": 5.5,
+   "graded": 7,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "HIRECT",
+   "name": "Hirect Limited",
+   "file": "hirect.json",
+   "score": 4.8,
+   "graded": 5,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "INDGN",
+   "name": "Indegene Limited",
+   "file": "indgn.json",
+   "score": 7.4,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "INTELLECT",
+   "name": "Intellect Design Arena Ltd",
+   "file": "intellect.json",
+   "score": 4.9,
+   "graded": 6,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "J&KBANK",
+   "name": "Jammu and Kashmir Bank Ltd",
+   "file": "jkbank.json",
+   "score": 6.8,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "KALYANKJIL",
+   "name": "Kalyan Jewellers India",
+   "file": "kalyankjil.json",
+   "score": 5.4,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "KKCL",
+   "name": "Kewal Kiran Clothing Ltd",
+   "file": "kkcl.json",
+   "score": 3.2,
+   "graded": 6,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "KIMS",
+   "name": "Krishna Institute of Medical Sciences Limited",
+   "file": "kims.json",
+   "score": 5.4,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "LEMONTREE",
+   "name": "Lemon Tree Hotels Ltd",
+   "file": "lemontree.json",
+   "score": 3.4,
+   "graded": 12,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "LICHSGFIN",
+   "name": "LIC Housing Finance",
+   "file": "lichsgfin.json",
+   "score": 4.4,
+   "graded": 5,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "LLOYDSME",
+   "name": "Lloyds Metals and Energy Ltd",
+   "file": "lloydsme.json",
+   "score": 6.1,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "LUXIND",
+   "name": "Lux Industries Ltd",
+   "file": "luxind_fallback.json",
+   "score": 6.3,
+   "graded": 5,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "MANAPPURAM",
+   "name": "Manappuram Finance Limited",
+   "file": "manappuram.json",
+   "score": 6.7,
+   "graded": 7,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "MFSL",
+   "name": "Max Financial Services",
+   "file": "mfsl.json",
+   "score": 8.0,
+   "graded": 9,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "NEULANDLAB",
+   "name": "Neuland Laboratories",
+   "file": "neulandlab.json",
+   "score": 9.6,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "NMDC",
+   "name": "NMDC",
+   "file": "nmdc.json",
+   "score": 5.3,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "PREMIERENE",
+   "name": "Premier Energies",
+   "file": "premierene.json",
+   "score": 7.8,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "RBLBANK",
+   "name": "RBL Bank",
+   "file": "rblbank.json",
+   "score": 6.0,
+   "graded": 8,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "SAFARI",
+   "name": "Safari Industries (India) Ltd",
+   "file": "safari.json",
+   "score": 6.7,
+   "graded": 2,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "SAHASRA",
+   "name": "Sahasra Electronic Solutions Ltd",
+   "file": "sahasra.json",
+   "score": 7.4,
+   "graded": 3,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "MOTHERSON",
+   "name": "Samvardhana Motherson",
+   "file": "motherson.json",
+   "score": 7.3,
+   "graded": 9,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "SHAILY",
+   "name": "Shaily Engineering Plastics Limited",
+   "file": "shaily.json",
+   "score": 7.6,
+   "graded": 8,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "SIGNATURE",
+   "name": "Signatureglobal (India) Ltd",
+   "file": "signature.json",
+   "score": 3.8,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "SURYODAY",
+   "name": "Suryoday Small Finance Bank Ltd",
+   "file": "suryoday.json",
+   "score": 6.5,
+   "graded": 6,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "TAALTECH",
+   "name": "TAAL Tech",
+   "file": "taal.json",
+   "score": 8.3,
+   "graded": 3,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "TATACOMM",
+   "name": "Tata Communications",
+   "file": "tatacomm.json",
+   "score": 7.4,
+   "graded": 10,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "TATVA",
+   "name": "Tatva Chintan Pharma Chem Ltd",
+   "file": "tatva.json",
+   "score": 6.5,
+   "graded": 10,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "TRACXN",
+   "name": "Tracxn Technologies Limited",
+   "file": "tracxn.json",
+   "score": 5.3,
+   "graded": 7,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "TRANSPEK",
+   "name": "Transpek Industry Ltd",
+   "file": "transpek.json",
+   "score": 5.0,
+   "graded": 7,
+   "review_date": "2026-10-09"
+  },
+  {
+   "symbol": "DBREALTY",
+   "name": "Valor Estate Ltd",
+   "file": "dbrealty.json",
+   "score": 5.7,
+   "graded": 6,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "XPROINDIA",
+   "name": "Xpro India",
+   "file": "xproindia.json",
+   "score": 7.8,
+   "graded": 3,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "YATHARTH",
+   "name": "Yatharth Hospital & Trauma Care Services Ltd",
+   "file": "yatharth.json",
+   "score": 5.4,
+   "graded": 10,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ZAGGLE",
+   "name": "Zaggle Prepaid Ocean Services Limited",
+   "file": "zaggle.json",
+   "score": 6.5,
+   "graded": 7,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ZOTA",
+   "name": "Zota Health Care",
+   "file": "zota.json",
+   "score": 6.2,
+   "graded": 6,
+   "review_date": "2026-10-08"
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "name": "Zydus Lifesciences",
+   "file": "zyduslife.json",
+   "score": 7.8,
+   "graded": 9,
+   "review_date": "2026-10-08"
+  }
+ ]
+}
