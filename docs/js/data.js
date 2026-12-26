@@ -8,6 +8,7 @@ const CATEGORY_META = {
   INVEST_NOW: { label: "INVEST NOW", cls: "badge-invest-now" },
   AT_TRIGGER: { label: "INVEST AT TRIGGER", cls: "badge-at-trigger" },
   WATCH: { label: "WATCH", cls: "badge-watch" },
+  WAIT: { label: "WAIT", cls: "badge-wait" },
   PASS: { label: "PASS", cls: "badge-pass" },
   AVOID: { label: "AVOID", cls: "badge-avoid" },
 };

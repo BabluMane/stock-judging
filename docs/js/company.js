@@ -126,6 +126,7 @@ function renderDecisionPanel(e) {
     INVEST_NOW: "Price is at or below the INV trigger — the entry condition is currently met.",
     AT_TRIGGER: "Price is above fair value's entry triggers — this name is not a today-buy yet.",
     WATCH: "Price has not reached the ACC trigger yet — watch, don't buy.",
+    WAIT: "Wait — don't buy yet.",
     PASS: "This name passed on quality/valuation grounds — no entry price applies.",
     AVOID: "This name is an active avoid — the engine or reviewer sees reasons to stay away, not just reasons not to buy.",
   };

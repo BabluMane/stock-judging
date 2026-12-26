@@ -233,6 +233,7 @@ h3 { font-size: var(--fs-h3); font-weight: 700; margin: 0 0 var(--sp-2); }
 .verdict.v-invest-now  { --vc: var(--c-buy); color: var(--text); }
 .verdict.v-at-trigger  { --vc: var(--c-trigger); color: var(--text); }
 .verdict.v-watch       { --vc: var(--c-watch); color: var(--text); }
+.verdict.v-wait        { --vc: var(--c-watch); color: var(--text); }
 .verdict.v-pass        { --vc: var(--c-pass); }
 .verdict.v-avoid       { --vc: var(--c-avoid); color: var(--text); }
 /* Legacy badge classes kept for compat (news type badges etc.) */
@@ -246,6 +247,7 @@ h3 { font-size: var(--fs-h3); font-weight: 700; margin: 0 0 var(--sp-2); }
 .badge-invest-now  { color: var(--c-buy); border-color: rgba(63,185,80,.4); }
 .badge-at-trigger { color: var(--c-trigger); border-color: rgba(210,153,34,.4); }
 .badge-watch      { color: var(--c-watch); border-color: rgba(88,166,255,.4); }
+.badge-wait       { color: var(--c-watch); border-color: rgba(88,166,255,.4); }
 .badge-pass       { color: var(--c-pass); border-color: rgba(139,148,158,.35); }
 .badge-avoid      { color: var(--c-avoid); border-color: rgba(248,81,73,.4); }
 .badge-unknown   { color: var(--text-faint); }
@@ -283,6 +285,7 @@ h3 { font-size: var(--fs-h3); font-weight: 700; margin: 0 0 var(--sp-2); }
 .vrow-invest_now { --vrow: var(--c-buy); }
 .vrow-at_trigger { --vrow: var(--c-trigger); }
 .vrow-watch { --vrow: var(--c-watch); }
+.vrow-wait { --vrow: var(--c-watch); }
 .vrow-pass { --vrow: var(--c-pass); }
 .vrow-avoid { --vrow: var(--c-avoid); }
 .vrow-unknown { --vrow: var(--text-faint); }
@@ -473,6 +476,7 @@ h3 { font-size: var(--fs-h3); font-weight: 700; margin: 0 0 var(--sp-2); }
 .hero-INVEST_NOW { --hc: var(--c-buy); }
 .hero-AT_TRIGGER { --hc: var(--c-trigger); }
 .hero-WATCH      { --hc: var(--c-watch); }
+.hero-WAIT       { --hc: var(--c-watch); }
 .hero-PASS       { --hc: var(--c-pass); }
 .hero-AVOID      { --hc: var(--c-avoid); }
 .hero-inner { padding: var(--sp-6); }
