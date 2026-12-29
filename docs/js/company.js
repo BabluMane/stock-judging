@@ -86,6 +86,7 @@ function renderCompanyDetail(review, e, news, moves, shp, audit) {
   const shpSection = renderShpSection(shp, review.symbol || e.symbol);
   return `
     ${renderHero(review, e)}
+    ${renderCorrectionNote(review)}
     ${renderDecisionPanel(e)}
 
     <h2>Price &amp; triggers</h2>
@@ -119,6 +120,12 @@ ${newsSection ? `
     ${dealsSection}
 ` : ""}
   `;
+}
+
+/* A correction to the figures on one review card; shows nothing without one. */
+function renderCorrectionNote(review) {
+  if (!review.correction_note) return "";
+  return `<div class="correction-note" role="note">${escapeHTML(review.correction_note)}</div>`;
 }
 
 function renderDecisionPanel(e) {
